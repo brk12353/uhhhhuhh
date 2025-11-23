@@ -1,0 +1,254 @@
+if not game:IsLoaded() then
+    game.Loaded:Wait()
+end
+
+task.spawn(function()
+    local flagtables = {
+        -- L4rd Special
+        ["FIntSSAOMipLevels"] = "1",
+        -- Grass
+        ["FIntFRMMinGrassDistance"] = "0",
+        ["FIntFRMMaxGrassDistance"] = "0",
+        ["FIntGrassMovementReducedMotionFactor"] = "0",
+        -- L4rd FpsBoost
+        ["DFIntCanHideGuiGroupId"] = "32380007",
+        ["DFFlagTextureQualityOverrideEnabled"] = "True",
+        ["DFIntTextureQualityOverride"] = "0",
+        ["DFFlagGameNetFixReplicationSkipBug"] = "True",
+        ["DFFlagCorrectCachePolicySkipRedirectCache"] = "True",
+        ["DFFlagRakNetFixBwCollapse"] = "False",
+        ["DFFlagRakNetDecoupleRecvAndUpdateLoopShutdown"] = "True",
+        ["FFlagPushFrameTimeToHarmony"] = "True",
+        ["FFlagAnimatorRetargetSkipAnkleModification"] = "True",
+        ["DFFlagSkipSomePropertiesSkip"] = "True",
+        ["DFFlagSkipReadDiskCacheRedirects"] = "True",
+        ["DFFlagSkipSomeProperties"] = "True",
+        -- L4rd Ping Special
+        ["DFFlagReplicatorCheckReadTableCollisions"] = "True",
+        ["DFFlagDisableDPIScale"] = "False",
+        ["DFFlagJointIrregularityOptimization"] = "True",
+        ["DFFlagReplicateCreateToPlayer"] = "True",
+        ["DFFlagDebugLargeReplicatorForceFullSend"] = "True",
+        ["FFlagEnableZstdDictionaryForClientSettings"] = "False",
+        ["FFlagOnlyDecrementCompletenessIfReplicating"] = "True",
+        ["FFlagDebugDisableOptimizedBytecode"] = "False",
+        ["FFlagEnableInGameMenuDurationLogger"] = "False",
+        ["DFFlagRakNetUnblockSelectOnShutdownByWritingToSocket"] = "True",
+        ["DFFlagReplicatorSeparateVarThresholds"] = "True",
+        ["FFlagEnableZstdForClientSettings"] = "False",
+        ["FFlagFasterPreciseTime4"] = "True",
+        ["DFFlagDebugPerfMode"] = "True",
+        ["FFlagDebugCodegenOptSize"] = "True",
+        ["FFlagQuaternionPoseCorrection"] = "True",
+        ["DFFlagAnimatorAnywhere"] = "True",
+        ["FFlagDebugNextGenReplicatorEnabledWriteCFrameColor"] = "True",
+        ["DFFlagAnimatorEnableNewAdornments"] = "True",
+        ["FFlagLuaAppLegacyInputSettingRefactor"] = "True",
+        ["DFFlagAcceleratorUpdateOnPropsAndValueTimeChange"] = "True",
+        ["DFFlagMergeFakeInputEvents3"] = "True",
+        ["DFFlagRakNetUseSlidingWindow4"] = "True",
+        ["DFFlagDebugOverrideDPIScale"] = "False",
+        ["FFlagContentProviderPreloadHangTelemetry"] = "False",
+        ["FFlagDebugSSAOForce"] = "False",
+        ["DFIntInterpolationDtLimitForLod"] = "10",
+        ["DFIntSignalRCoreHandshakeTimeoutMs"] = "1000",
+        ["DFIntSignalRCoreHubMaxBackoffMs"] = "500",
+        ["DFIntBufferCompressionThreshold"] = "100",
+        ["FIntTerrainArraySliceSize"] = "0",
+        ["DFFlagAllowRegistrationOfAnimationClipInCoreScripts"] = "True",
+        ["FFlagRenderTestEnableDistanceCulling"] = "True",
+        ["FFlagRenderSkipReadingShaderData"] = "False",
+        ["DFIntSignalRCoreError"] = "1",
+        ["DFIntNetworkSchemaCompressionRatio"] = "50",
+        ["FFlagDisablePostFx"] = "True",
+        ["DFFlagAnimatorFixReplicationASANError"] = "True",
+        ["DFIntSignalRCoreHubBaseRetryMs"] = "50",
+        ["FFlagRemovedRbxRenderingPreProcessor"] = "False",
+        ["DFIntLargePacketQueueSizeCutoffMB"] = "75",
+        ["DFFlagRakNetDetectRecvThreadOverload"] = "True",
+        ["DFIntSignalRCoreNetworkHandler"] = "1",
+        ["DFIntSignalRCoreServerTimeoutMs"] = "500",
+        ["DFIntServerBandwidthPlayerSampleRate"] = "2000",
+        ["DFIntSignalRCore"] = "1",
+        ["DFIntDataSenderRate"] = "2000",
+        ["DFIntInitialAccelerationLatencyMultTenths"] = "1",
+        ["DFIntSignalRCoreKeepAlivePingPeriodMs"] = "1000",
+        ["DFIntRakNetResendRttMultiple"] = "1",
+        ["FIntRenderLocalLightFadeInMs"] = "0",
+        ["FFlagEnablePreferredTextSizeGuiService"] = "True",
+        ["DFIntCodecMaxIncomingPackets"] = "100",
+        ["DFFlagOptimizeClusterCacheAlloc"] = "True",
+        -- L4rd LagBall
+        ["FIntDebugTextureManagerSkipMips"] = "3",
+        ["DFIntWaitOnUpdateNetworkLoopEndedMS"] = "1",
+        ["FIntFontSizePadding"] = "2",
+        ["FFlagAdServiceEnabled"] = "False",
+        ["DFIntDebugFRMQualityLevelOverride"] = "1",
+        ["DFIntCSGLevelOfDetailSwitchingDistance"] = "0",
+        ["DFIntCSGLevelOfDetailSwitchingDistanceL12"] = "0",
+        ["DFIntCSGLevelOfDetailSwitchingDistanceL34"] = "0",
+        ["DFIntCSGLevelOfDetailSwitchingDistanceL23"] = "0",
+        ["FIntRobloxGuiBlurIntensity"] = "0",
+        ["FIntCLI20390_2"] = "-1",
+
+        -- İkinci listeden benzersiz eklemeler (ilk listede olmayanlar)
+        ["FFlagHandleAltEnterFullscreenManually"] = "False",
+        ["FIntFullscreenTitleBarTriggerDelayMillis"] = "3600000",
+        ["FIntDebugForceMSAASamples"] = "1",
+        ["DFIntAssetPreloading"] = "2147483647",
+        ["DFIntCodecMaxOutgoingFrames"] = "2147483647",
+        ["DFFlagRccLoadSoundLengthTelemetryEnabled"] = "False",
+        ["DFIntInterpolationNumMechanismsBatchSize"] = "1",
+        ["DFIntHttpBatchApi_maxWaitMs"] = "40",
+        ["FFlagLargeReplicatorWrite5"] = "True",
+        ["FFlagEnableFPSAndFrameTime"] = "True",
+        ["FIntRakNetDatagramMessageIdArrayLength"] = "8192",
+        ["DFIntMaxUREPayloadSingleLimit"] = "2147483647",
+        ["DFIntGameNetPVHeaderRotationOrientIdToleranceExponent"] = "1",
+        ["DFIntLargePacketQueueSizeCutoffMB"] = "1",
+        ["DFIntReplicatorCountLimitInfluxHundrethsPercentage"] = "0",
+        ["DFFlagHumanoidReplicateSimulated2"] = "True",
+        ["DFFlagDebugPauseVoxelizer"] = "True",
+        ["DFIntInterpolationNumParallelTasks"] = "0",
+        ["DFIntInterpolationFrameVelocityThresholdMillionth"] = "0",
+        ["DFIntGameNetDontSendRedundantNumTimes"] = "0",
+        ["DFIntRakNetClockDriftAdjustmentPerPingMillisecond"] = "2147483647",
+        ["FIntNumFramesToCaptureCallStack"] = "1",
+        ["DFIntMaxAcceptableUpdateDelay"] = "0",
+        ["DFIntRakNetSelectTimeoutMs"] = "1",
+        ["DFIntClientPacketHealthyAllocationPercent"] = "50",
+        ["FIntRenderShadowmapBias"] = "0",
+        ["FFlagGlobalSettingsEngineModule3"] = "False",
+        ["FFlagOptimizeCFrameUpdates4"] = "True",
+        ["DFIntGameNetPVHeaderRotationalVelocityZeroCutoffExponent"] = "1",
+        ["FIntRuntimeMaxNumOfDPCs"] = "32",
+        ["DFIntCheckPVCachedVelThresholdPercent"] = "0",
+        ["DFFlagReportAssetRequestV1Telemetry"] = "False",
+        ["DFIntTimestepArbiterThresholdCFLThou"] = "2147483647",
+        ["DFIntNetworkInDeserializeLimitGameplayMsRcc"] = "3",
+        ["FFlagDebugNextGenRepAttributeRep"] = "True",
+        ["DFIntInterpolationNumMechanismsPerTask"] = "100",
+        ["FFlagDebugCheckRenderThreading"] = "True",
+        ["FFlagAnimationCurveDenseCacheEnabled5"] = "True",
+        ["DFIntPhysicsSenderMaxBandwidthBps"] = "38760",
+        ["DFIntReplicatorVariantKickRateLimitMax"] = "2147483647",
+        ["FFlagSimDcdRefactorDelta3"] = "True",
+        ["FIntInterpolationMaxDelayMSec"] = "0",
+        ["DFIntMaxProcessPacketsStepsPerCyclic"] = "2147483647",
+        ["DFIntGameNetDontSendRedundantDeltaThresholdMillionth"] = "0",
+        ["DFIntReplicationVariantKickLimitBytes"] = "2147483647",
+        ["DFIntReplicationVariantLimitHundredthPercent"] = "0",
+        ["DFIntMaxFramesToSend"] = "1",
+        ["DFIntBufferCompressionLevel"] = "0",
+        ["DFIntCheckPVCachedRotVelThresholdPercent"] = "0",
+        ["DFIntRuntimeConcurrency"] = "2147483647",
+        ["DFFlagDebugPVLOD0SerializeFullMatrix"] = "True",
+        ["DFIntSimAdaptiveExtraIterations"] = "32",
+        ["DFIntGraphicsOptimizationModeMaxFrameTimeTargetMs"] = "25",
+        ["DFIntNetworkQualityResponderUnit"] = "10",
+        ["DFIntRakNetApplicationFeedbackScaleUpThresholdPercent"] = "0",
+        ["FFlagSimDcdDeltaReplication"] = "True",
+        ["FIntDefaultJitterN"] = "0",
+        ["DFIntHttpBatchApi_cacheDelayMs"] = "1",
+        ["DFIntRakNetApplicationFeedbackScaleUpFactorHundredthPercent"] = "0",
+        ["DFIntClientPacketMaxFrameMicroseconds"] = "200",
+        ["DFIntMaxReceiveToDeserializeLatencyMilliseconds"] = "10",
+        ["DFIntS2PhysicsSenderRate"] = "38760",
+        ["DFIntNetworkInDeserializeLimitGameplayMsClient"] = "3",
+        ["DFIntHumanoidStateChangeEventIngestThrottleHundrethsPercent"] = "0",
+        ["DFIntActionStationDebounceTime"] = "0",
+        ["FIntRuntimeWorkerStackSize"] = "2147483647",
+        ["FIntRuntimeMaxNumOfThreads"] = "2500",
+        ["FIntRuntimeMaxNumOfSchedulers"] = "2500",
+        ["DFIntGameNetPVHeaderLinearVelocityZeroCutoffExponent"] = "1",
+        ["DFIntClientPacketMaxDelayMs"] = "1",
+        ["DFIntMaxAverageFrameDelayExceedFactor"] = "0",
+        ["FIntRuntimeMaxNumOfLatches"] = "2500",
+        ["DFIntMaxDataPayloadSize"] = "2147483647",
+        ["FIntRakNetResendBufferArrayLength"] = "128",
+        ["DFIntMaxProcessPacketsJobScaling"] = "2147483647",
+        ["FIntMaquettesFrameRateBufferPercentage"] = "1",
+        ["FFlagHumanoidStateUseRuntimeSyncPrims"] = "True",
+        ["DFFlagRobloxTelemetryAddDeviceRAMPointsV2"] = "False",
+        ["DFIntClientPacketExcessMicroseconds"] = "1000",
+        ["DFIntGameNetPVHeaderTranslationZeroCutoffExponent"] = "1",
+        ["DFFlagEnableTelemetryV2FRMStats"] = "False",
+        ["DFIntReplicatorVariantContainerCountLimit"] = "2147483647",
+        ["DFFlagEmitSafetyTelemetryInCallbackEnable"] = "False",
+        ["DFIntBandwidthManagerApplicationDefaultBps"] = "2147483647",
+        ["FFlagKeyframeSequenceUseRuntimeSyncPrims"] = "True",
+        ["FIntRuntimeMaxNumOfMutexes"] = "2500",
+        ["DFIntNumAssetsMaxToPreload"] = "2147483647",
+        ["DFIntTotalRepPayloadLimit"] = "2147483647",
+        ["FFlagNextGenReplicatorEnabledWrite4"] = "True",
+        ["DFIntNetworkQualityResponderMaxWaitTime"] = "1",
+        ["DFIntDataSenderRate"] = "38760",
+        ["DFIntMaxFrameBufferSize"] = "1",
+        ["DFIntCheckPVLinearVelocityIntegrateVsDeltaPositionThresholdPercent"] = "1",
+        ["DFIntIncorrectlyPausedReplicationHundredthsPercentage"] = "0",
+        ["DFFlagGraphicsQualityUsageTelemetry"] = "False",
+        ["FIntSmoothMouseSpringFrequencyTenths"] = "0",
+        ["FFlagDataModelUseRuntimeSyncPrims"] = "True",
+        ["DFIntHttpBatchApi_minWaitMs"] = "5",
+        ["DFIntRakNetLoopMs"] = "1",
+        ["FFlagDebugNextGenReplicatorEnabledWriteCFrameColor"] = "True",
+        ["DFIntClientRecvFromRaknet"] = "255",
+        ["FFlagDebugDisableTelemetryEventIngest"] = "True",
+        ["FFlagSmoothInputOffset"] = "True",
+        ["DFIntRaknetBandwidthInfluxHundredthsPercentageV2"] = "10000",
+        ["FFlagEnableInGameMenuDurationLogger"] = "False",
+        ["DFFlagHttpThrottleAccurateTime"] = "False",
+        ["FFlagLargeReplicatorRead5"] = "True",
+        ["FIntRuntimeMaxNumOfSemaphores"] = "2500",
+        ["DFFlagReportRenderDistanceTelemetry"] = "False",
+        ["FIntTaskSchedulerMaxNumOfJobs"] = "2147483647",
+        ["FIntAICOInputDebounceTimeMs"] = "0",
+        ["FFlagUserCameraControlLastInputTypeUpdate"] = "False",
+        ["DFIntInterpolationMinAssemblyCount"] = "1",
+        ["DFFlagLargeReplicatorEngineModule"] = "True",
+        ["DFIntInterpolationFramePositionThresholdMillionth"] = "0",
+        ["FIntInterpolationAwareTargetTimeLerpHundredth"] = "100",
+        ["FFlagTaskSchedulerLimitTargetFpsTo2402"] = "False",
+        ["FIntCoordinatorMemoryPrioritizationFrequencyHz"] = "0",
+        ["FIntCoordinatorPlannerStepsPerIteration"] = "0",
+        ["FIntSimWorldTaskQueueParallelTasks"] = "1",
+        ["DFIntMemoryUtilityCurveBaseHundrethsPercent"] = "2500",
+        ["DFIntMemoryUtilityCurveNumSegments"] = "0",
+        ["FFlagMovePrerenderV2"] = "True",
+        ["FFlagMovePrerender"] = "True"
+    }
+
+    local function stripPrefix(key)
+        return key:gsub("^DFInt", "")
+                  :gsub("^DFFlag", "")
+                  :gsub("^FString", "")
+                  :gsub("^FLog", "")
+                  :gsub("^FFlag", "")
+                  :gsub("^FInt", "")
+    end
+
+    if setfflag then
+        local batchSize = 10
+        local keys = {}
+        for k in pairs(flagtables) do table.insert(keys, k) end
+
+        for i = 1, #keys, batchSize do
+            local batch = {unpack(keys, i, math.min(i+batchSize-1, #keys))}
+            for _, k in ipairs(batch) do
+                local v = flagtables[k]
+                pcall(function()
+                    local stripped = stripPrefix(k)
+                    if getfflag(stripped) ~= nil then
+                        setfflag(stripped, v)
+                    end
+                end)
+            end
+            task.wait(0.07)
+        end
+
+        print("✅")
+        task.wait(0.5)
+    else
+        print("❌")
+    end
+end)
